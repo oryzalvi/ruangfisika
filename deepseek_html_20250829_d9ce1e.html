@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Interaktif Fisika - Hukum Newton</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/framer-motion/dist/framer-motion.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(to bottom right, #FEF3C7, #FDE68A);
+            color: #1F2937;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+        }
+        
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #78350F;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .card {
+            background-color: rgba(254, 243, 199, 0.8);
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1),
+                        0 8px 10px -6px rgba(0,0,0,0.1);
+            padding: 24px;
+            margin-bottom: 24px;
+            border: 1px solid #F59E0B;
+        }
+        
+        .card-content {
+            padding: 16px;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #78350F;
+        }
+        
+        .list {
+            list-style-type: disc;
+            margin-left: 24px;
+            margin-bottom: 24px;
+        }
+        
+        .list li {
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            background-color: #D97706;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-block;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+        
+        .btn:hover {
+            background-color: #B45309;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn-option {
+            display: block;
+            width: 100%;
+            text-align: left;
+            margin-bottom: 12px;
+            background-color: white;
+            color: #1F2937;
+            border: 1px solid #E5E7EB;
+            padding: 16px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        
+        .btn-option:hover {
+            background-color: #FEF3C7;
+            border-color: #F59E0B;
+        }
+        
+        .result-card {
+            text-align: center;
+            padding: 40px 24px;
+        }
+        
+        .score {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #78350F;
+            margin: 20px 0;
+        }
+        
+        .feedback {
+            font-size: 1.2rem;
+            margin-bottom: 24px;
+        }
+        
+        .progress {
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+            color: #78350F;
+            font-weight: 600;
+        }
+        
+        .explanation {
+            background-color: #FFFBEB;
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 16px;
+            border-left: 4px solid #F59E0B;
+        }
+        
+        .center {
+            display: flex;
+            justify-content: center;
+            margin-top: 24px;
+        }
+        
+        @media (max-width: 640px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        const { useState } = React;
+        const { motion } = framerMotion;
+        
+        function NewtonInteractive() {
+            const [step, setStep] = useState("materi");
+            const [score, setScore] = useState(0);
+            const [currentQ, setCurrentQ] = useState(0);
+            const [selectedOption, setSelectedOption] = useState(null);
+
+            const questions = [
+                {
+                    q: "Hukum I Newton sering disebut dengan ...",
+                    options: ["Hukum Inersia", "Hukum Aksi-Reaksi", "Hukum Resultan Gaya", "Hukum Kekekalan Energi"],
+                    ans: 0,
+                    explanation: "Hukum I Newton disebut juga Hukum Inersia atau Kelembaman, yang menyatakan bahwa benda akan mempertahankan keadaan diam atau bergeraknya."
+                },
+                {
+                    q: "Hukum II Newton menyatakan bahwa ...",
+                    options: [
+                        "F = m.a",
+                        "Setiap aksi ada reaksi yang sama besar",
+                        "Benda akan diam bila tidak ada gaya",
+                        "Energi tidak dapat diciptakan"
+                    ],
+                    ans: 0,
+                    explanation: "Hukum II Newton dirumuskan sebagai F = m.a, yang berarti percepatan yang dihasilkan oleh resultan gaya yang bekerja pada suatu benda berbanding lurus dengan resultan gaya."
+                },
+                {
+                    q: "Contoh penerapan Hukum III Newton adalah ...",
+                    options: [
+                        "Roket meluncur ke atas",
+                        "Benda jatuh bebas",
+                        "Mobil melaju di jalan datar",
+                        "Pemain sepeda berhenti mendadak"
+                    ],
+                    ans: 0,
+                    explanation: "Roket meluncur ke atas adalah contoh Hukum III Newton (Aksi-Reaksi), dimana gas yang disemburkan ke bawah (aksi) menghasilkan gaya yang mendorong roket ke atas (reaksi)."
+                },
+                {
+                    q: "Gaya gesek selalu arahnya ...",
+                    options: ["Sejajar dan berlawanan dengan arah gerak", "Sejajar dan searah dengan gaya dorong", "Tegak lurus permukaan", "Sama dengan gaya normal"],
+                    ans: 0,
+                    explanation: "Gaya gesek selalu berlawanan dengan arah gerak benda, menghambat pergerakan benda pada permukaan."
+                },
+                {
+                    q: "Jika sebuah benda massanya 5 kg mendapat percepatan 2 m/s², maka resultan gayanya adalah ...",
+                    options: ["10 N", "2.5 N", "5 N", "20 N"],
+                    ans: 0,
+                    explanation: "Berdasarkan Hukum II Newton, F = m × a = 5 kg × 2 m/s² = 10 N."
+                },
+            ];
+
+            const checkAnswer = (i) => {
+                setSelectedOption(i);
+                
+                if (i === questions[currentQ].ans) {
+                    setScore(score + 1);
+                }
+                
+                setTimeout(() => {
+                    if (currentQ < questions.length - 1) {
+                        setCurrentQ(currentQ + 1);
+                        setSelectedOption(null);
+                    } else {
+                        setStep("hasil");
+                    }
+                }, 1500);
+            };
+
+            const restartQuiz = () => {
+                setStep("materi");
+                setScore(0);
+                setCurrentQ(0);
+                setSelectedOption(null);
+            };
+
+            return (
+                <div className="container">
+                    <motion.div 
+                        initial={{ opacity: 0 }} 
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: 0.5 }}
+                    >
+                        <div className="header">
+                            <h1>Media Interaktif Fisika - Hukum Newton & Gaya Gesek</h1>
+                        </div>
+
+                        {step === "materi" && (
+                            <div className="card">
+                                <div className="card-content">
+                                    <h2 className="card-title">Materi Pembelajaran</h2>
+                                    <ul className="list">
+                                        <li><strong>Hukum I Newton (Inersia):</strong> Benda akan tetap diam/bergerak lurus beraturan jika tidak ada gaya yang bekerja.</li>
+                                        <li><strong>Hukum II Newton:</strong> Resultan gaya = massa × percepatan (F = m.a).</li>
+                                        <li><strong>Hukum III Newton:</strong> Setiap aksi memiliki reaksi yang sama besar dan berlawanan arah.</li>
+                                        <li><strong>Gaya Gesek:</strong> Gaya yang menghambat gerak, arahnya berlawanan dengan arah gerak benda.</li>
+                                    </ul>
+                                    <div className="center">
+                                        <button onClick={() => setStep("quiz")} className="btn">
+                                            Mulai Kuis
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {step === "quiz" && (
+                            <div className="card">
+                                <div className="card-content">
+                                    <div className="progress">
+                                        Soal {currentQ + 1} dari {questions.length}
+                                    </div>
+                                    <h2 className="card-title">{questions[currentQ].q}</h2>
+                                    <div>
+                                        {questions[currentQ].options.map((opt, i) => (
+                                            <button 
+                                                key={i} 
+                                                onClick={() => checkAnswer(i)}
+                                                disabled={selectedOption !== null}
+                                                className="btn-option"
+                                                style={{
+                                                    backgroundColor: selectedOption === i 
+                                                        ? i === questions[currentQ].ans 
+                                                            ? '#10B981' 
+                                                            : '#EF4444'
+                                                        : 'white',
+                                                    color: selectedOption === i ? 'white' : '#1F2937'
+                                                }}
+                                            >
+                                                {opt}
+                                            </button>
+                                        ))}
+                                    </div>
+                                    
+                                    {selectedOption !== null && (
+                                        <div className="explanation">
+                                            <p><strong>Penjelasan:</strong> {questions[currentQ].explanation}</p>
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        )}
+
+                        {step === "hasil" && (
+                            <div className="card result-card">
+                                <div className="card-content">
+                                    <h2 className="card-title">Hasil Kuis</h2>
+                                    <div className="score">{score} / {questions.length}</div>
+                                    <p className="feedback">
+                                        {score >= 3 ? "Bagus! Pemahamanmu sudah cukup baik." : "Perlu belajar lagi ya."}
+                                    </p>
+                                    <div className="center">
+                                        <button onClick={restartQuiz} className="btn">
+                                            Ulangi
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+                    </motion.div>
+                </div>
+            );
+        }
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<NewtonInteractive />);
+    </script>
+</body>
+</html>
